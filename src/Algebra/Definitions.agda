@@ -56,11 +56,11 @@ module Algebra.Definitions
     * DistributesOver + = (* DistributesOverˡ +) × (* DistributesOverʳ +)
     
     private
-        ResultLevel : ℕ → Level → Level → Level
-        ResultLevel zero    _ l2 = l2
-        ResultLevel (suc n) l1 l2 = l1 ⊔ l2 ⊔ ResultLevel n l1 l2  
+        ResultLevel : ℕ → Level
+        ResultLevel zero = ℓ′
+        ResultLevel (suc n) = ℓ ⊔ ℓ′ ⊔ ResultLevel n
 
-    Extensional : ∀ {n} → Op n A → Op n A → Set (ResultLevel n ℓ ℓ′) 
+    Extensional : ∀ {n} → Op n A → Op n A → Set (ResultLevel n) 
     Extensional {zero} f g = f ≈ g 
     Extensional {suc n} f g = ∀ {x y} → x ≈ y → Extensional (f x) (g y) 
 
